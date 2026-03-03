@@ -300,7 +300,7 @@ pmsampsize_mult <- function(csrsquared,parameters,shrinkage,cstatistic,nagrsquar
     pmsampsize:::pmsampsize_bin(rsquared = csrsquared[x],
                                 parameters = parameters,
                                 prevalence = phi[x],
-                                shrinkage = 0.9,
+                                shrinkage = shrinkage,
                                 cstatistic = cstatistic[x])$results_table["Criteria 1", "Samp_size"]
   })
   m_k_r <- unlist(m_k_r)

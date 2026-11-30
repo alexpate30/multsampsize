@@ -322,7 +322,7 @@ pmsampsize_mult <- function(csrsquared,parameters,shrinkage,cstatistic,nagrsquar
   ### Criterion iii) ###
   ######################
 
-  N_C3_vec <- lapply(1:K, function(x) {qchisq(1-0.05/5, 1)*p_k[x]*(1-p_k[x])/0.05^2})
+  N_C3_vec <- lapply(1:K, function(x) {qchisq(1-0.05/K, 1)*p_k[x]*(1-p_k[x])/0.05^2})
   N_C3_vec <- unlist(N_C3_vec)
 
   N_C3 <- ceiling(max(N_C3_vec))

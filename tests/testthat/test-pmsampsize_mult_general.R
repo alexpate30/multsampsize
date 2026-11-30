@@ -14,7 +14,6 @@ test_that("a very basic test", {
   testthat::expect_equal(class(my_sampsize_calc), "list")
 })
 
-
 test_that("sample sizes differ across numbers of outcome categories", {
 
   ### Calculate sample sizes for K = 3, 4 and 5

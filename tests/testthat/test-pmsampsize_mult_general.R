@@ -14,3 +14,27 @@ test_that("a very basic test", {
   testthat::expect_equal(class(my_sampsize_calc), "list")
 })
 
+
+test_that("sample sizes differ across numbers of outcome categories", {
+
+  ### Calculate sample sizes for K = 3, 4 and 5
+  results <- lapply(3:5, function(K) {
+
+    pmsampsize_mult_general(type = "m",
+                            parameters = 17,
+                            shrinkage = 0.9,
+                            cstatistic = rep(0.8, choose(K, 2)),
+                            K = K,
+                            mult_n_events = rep(250, K),
+                            mult_nagrsquared_overall = 0.15)$results_all
+
+  })
+
+  ### Check that sample sizes differ for each criterion
+  for (criterion in c("Criteria 1", "Criteria 2", "Criteria 3")) {
+
+    testthat::expect_equal(length(unique(sapply(results, function(x) x[criterion]))), 3)
+
+  }
+
+})
